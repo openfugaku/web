@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
+/* Woodblock-print palette: night indigo, washi paper, sumi ink, vermilion. */
 @theme {
-  --color-background: #0a0a0b;
-  --color-foreground: #ededed;
-  --color-muted: #8a8a93;
-  --color-accent: #ff4d4d;
+  --color-night: #0b1424;
+  --color-indigo-deep: #14233a;
+  --color-indigo-mid: #2a4468;
+  --color-indigo-haze: #4d6a91;
+  --color-paper: #ece2cb;
+  --color-paper-dim: #c9bfa8;
+  --color-ink: #1a1f2b;
+  --color-vermilion: #c9442b;
+  --font-serif:
+    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
+    serif;
   --font-sans: ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
   color-scheme: dark;
-  background: var(--color-background);
-  color: var(--color-foreground);
-  font-family: var(--font-sans);
+  background: var(--color-night);
+  color: var(--color-paper);
+  font-family: var(--font-serif);
 }

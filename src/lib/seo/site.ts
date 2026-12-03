@@ -8,7 +8,7 @@ export const site = {
   name: "OpenFugaku",
   description: "OpenFugaku",
   locale: "en_US",
-  themeColor: "#0a0a0b",
+  themeColor: "#0b1424",
   /** Absolute or root-relative path of the default social image (1200x630), e.g. "/og.png". Optional. */
   image: undefined as string | undefined,
   /** Twitter/X handle, e.g. "@openfugaku". Optional. */
