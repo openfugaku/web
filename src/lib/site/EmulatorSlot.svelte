@@ -2,6 +2,8 @@
 import type { Snippet } from "svelte";
 import type { ClassValue } from "svelte/elements";
 
+import { m } from "#lib/i18n/index.ts";
+
 /**
  * Front-and-center slot for the in-browser camera emulator.
  *
@@ -19,7 +21,7 @@ let { children, class: className }: { children?: Snippet; class?: ClassValue } =
     !children && "border-2 border-dashed border-ink",
     className,
   ]}
-  aria-label="Emulator"
+  aria-label={m.emulator__label()}
 >
   {#if children}
     <div class="absolute inset-0 overflow-hidden">
@@ -32,10 +34,10 @@ let { children, class: className }: { children?: Snippet; class?: ClassValue } =
       <span
         class="text-[clamp(1.375rem,4.4vw,2.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance"
       >
-        Try a camera in your browser
+        {m.emulator__title()}
       </span>
       <span class="text-[0.8125rem] text-mute lg:text-sm">
-        It opens here once the emulator runs on the web.
+        {m.emulator__text()}
       </span>
     </div>
   {/if}

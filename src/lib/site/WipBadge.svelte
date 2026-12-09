@@ -1,6 +1,22 @@
-<!-- "Work in progress" as a hard-cornered pill; a red outline grows and fades around it (static under reduced motion). -->
+<script lang="ts">
+import type { ClassValue } from "svelte/elements";
+
+import { m } from "#lib/i18n/index.ts";
+
+// Status as a quiet superscript: a small red square that slowly pulses (still under reduced
+// motion) beside "Work in progress" in small bold capitals; it wraps onto two lines on phones.
+let { class: className }: { class?: ClassValue } = $props();
+</script>
+
 <span
-  class="relative inline-flex items-center bg-ink px-[0.75em] pt-[0.4em] pb-[0.35em] text-[0.8125rem] leading-none font-bold tracking-[0.08em] text-paper uppercase after:pointer-events-none after:absolute after:inset-0 after:animate-wip-pulse after:border-2 after:border-red motion-reduce:after:animate-none motion-reduce:after:opacity-0 lg:text-[0.9375rem]"
+  class={[
+    "inline-flex items-start gap-[0.5em] text-[0.625rem] leading-[1.15] font-bold tracking-[0.14em] text-ink uppercase sm:text-xs sm:whitespace-nowrap lg:text-[0.8125rem]",
+    className,
+  ]}
 >
-  Work in progress
+  <span
+    class="mt-[0.2em] size-[0.75em] shrink-0 animate-pulse bg-red motion-reduce:animate-none"
+    aria-hidden="true"
+  ></span>
+  <span class="max-w-[7em] sm:max-w-none">{m.layout__wip()}</span>
 </span>

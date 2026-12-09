@@ -11,18 +11,4 @@
   --color-red: #d40f14;
   --font-sans:
     "Inter Tight Variable", "Inter Tight", Helvetica, Arial, sans-serif;
-
-  /* The "work in progress" outline grows and fades. */
-  --animate-wip-pulse: wip-pulse 2.6s ease-out infinite;
-  @keyframes wip-pulse {
-    0% {
-      inset: 0;
-      opacity: 0.6;
-    }
-    70%,
-    100% {
-      inset: -7px;
-      opacity: 0;
-    }
-  }
 }

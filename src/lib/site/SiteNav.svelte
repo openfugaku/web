@@ -3,7 +3,8 @@ import ChevronDown from "@lucide/svelte/icons/chevron-down";
 import type { Attachment } from "svelte/attachments";
 import type { ClassValue } from "svelte/elements";
 
-import { resolve } from "$app/paths";
+import { deLocalizeHref, href, m, path } from "#lib/i18n/index.ts";
+import { afterNavigate } from "$app/navigation";
 import { page } from "$app/state";
 
 import { type NavItem, type NavLink } from "./nav.ts";
@@ -18,12 +19,21 @@ let {
   class: className,
 }: { items: readonly NavItem[]; class?: ClassValue } = $props();
 
-let open = $state<string | undefined>(undefined);
+// Index of the open group.
+let open = $state<number | undefined>(undefined);
+
+// A followed link lands on a new page (or section): close the open group.
+afterNavigate(() => {
+  open = undefined;
+});
 
 const isCurrent = (href: NavLink["href"] | undefined) =>
-  href !== undefined && page.url.pathname === resolve(href);
+  href !== undefined && deLocalizeHref(page.url.pathname) === path(href);
 const groupCurrent = (item: NavItem) =>
-  isCurrent(item.href) || (item.children ?? []).some((c) => isCurrent(c.href));
+  isCurrent(item.href) ||
+  (item.children ?? []).some((c) => isCurrent(c.href)) ||
+  (item.children !== undefined &&
+    (item.routes ?? []).some((r) => r === page.route.id));
 
 // Bold ink, a thick red underline on hover and on the current page (or group).
 const pageLink =
@@ -37,7 +47,7 @@ function closeOnOutside(event: MouseEvent) {
     open = undefined;
 }
 
-function closeOnFocusOut(event: FocusEvent, label: string) {
+function closeOnFocusOut(event: FocusEvent, label: number) {
   const next = event.relatedTarget;
   const group = event.currentTarget;
   if (
@@ -48,7 +58,7 @@ function closeOnFocusOut(event: FocusEvent, label: string) {
     open = undefined;
 }
 
-function closeOnEscape(event: KeyboardEvent, label: string) {
+function closeOnEscape(event: KeyboardEvent, label: number) {
   if (event.key !== "Escape" || open !== label) return;
   open = undefined;
   const toggle =
@@ -58,7 +68,7 @@ function closeOnEscape(event: KeyboardEvent, label: string) {
   toggle?.focus();
 }
 /** Closing on pointer leave, focus leaving and Escape, wired on the group's list item. */
-function groupEvents(label: string): Attachment<HTMLElement> {
+function groupEvents(label: number): Attachment<HTMLElement> {
   return (node) => {
     const leave = () => {
       if (open === label) open = undefined;
@@ -79,22 +89,27 @@ function groupEvents(label: string): Attachment<HTMLElement> {
 
 <svelte:window onclick={closeOnOutside} />
 
-<ul class={["flex flex-wrap gap-x-5", className]}>
-  {#each items as item (item.label)}
+<ul class={["flex flex-wrap gap-x-4 sm:gap-x-5", className]}>
+  {#each items as item, i (i)}
     {#if item.children}
-      {@const id = `nav-${item.label.toLowerCase().replaceAll(/\W+/g, "-")}`}
+      {@const id = `nav-group-${i}`}
       <li
         class="group relative flex items-center"
         data-nav-group
-        {@attach groupEvents(item.label)}
+        {@attach groupEvents(i)}
       >
         {#if item.href}
           <a
             class={pageLink}
-            href={resolve(item.href)}
-            aria-current={isCurrent(item.href) ? "page" : undefined}
+            href={href(item.href)}
+            aria-current={isCurrent(item.href)
+              ? "page"
+              : groupCurrent(item)
+                ? "true"
+                : undefined}
+            data-current={groupCurrent(item) || undefined}
           >
-            {item.label}
+            {item.label()}
           </a>
         {/if}
         <button
@@ -104,19 +119,21 @@ function groupEvents(label: string): Attachment<HTMLElement> {
             "cursor-pointer gap-1",
             !item.href && groupCurrent(item) && "underline",
           ]}
-          aria-expanded={open === item.label}
+          aria-expanded={open === i}
           aria-controls={id}
-          onclick={() => (open = open === item.label ? undefined : item.label)}
+          onclick={() => (open = open === i ? undefined : i)}
         >
           {#if item.href}
-            <span class="sr-only">{item.label} pages</span>
+            <span class="sr-only">
+              {m.nav__submenu({ label: item.label() })}
+            </span>
           {:else}
-            {item.label}
+            {item.label()}
           {/if}
           <ChevronDown
             class={[
               "transition-transform duration-150 group-hover:rotate-180 motion-reduce:transition-none",
-              open === item.label && "rotate-180",
+              open === i && "rotate-180",
             ]}
             size="1em"
             strokeWidth={3}
@@ -129,18 +146,20 @@ function groupEvents(label: string): Attachment<HTMLElement> {
           {id}
           class={[
             "absolute top-full left-0 z-20 min-w-52 pt-2 group-hover:block",
-            open === item.label ? "block" : "hidden",
+            // The last group opens leftwards on phones so it stays on screen.
+            i === items.length - 1 && "max-sm:right-0 max-sm:left-auto",
+            open === i ? "block" : "hidden",
           ]}
         >
           <ul class="border-2 border-ink bg-paper py-1.5">
-            {#each item.children as child (child.label)}
+            {#each item.children as child (child.href)}
               <li>
                 <a
                   class="block px-4 py-2 font-bold whitespace-nowrap decoration-red decoration-3 underline-offset-[0.4em] hover:bg-ink hover:text-paper focus-visible:bg-ink focus-visible:text-paper aria-[current=page]:underline"
-                  href={resolve(child.href)}
+                  href={href(child.href)}
                   aria-current={isCurrent(child.href) ? "page" : undefined}
                 >
-                  {child.label}
+                  {child.label()}
                 </a>
               </li>
             {/each}
@@ -151,10 +170,10 @@ function groupEvents(label: string): Attachment<HTMLElement> {
       <li>
         <a
           class={pageLink}
-          href={resolve(item.href)}
+          href={href(item.href)}
           aria-current={isCurrent(item.href) ? "page" : undefined}
         >
-          {item.label}
+          {item.label()}
         </a>
       </li>
     {/if}

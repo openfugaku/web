@@ -7,16 +7,21 @@
     "dev": "bun --bun vite dev",
     "build": "bun --bun vite build",
     "preview": "bun --bun vite preview",
-    "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
-    "lint": "eslint .",
-    "lint:fix": "eslint . --fix",
+    "check": "bun run sync && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+    "lint": "bun run sync && eslint .",
+    "lint:fix": "bun run sync && eslint . --fix",
     "format": "bun fmt",
     "format:check": "bun fmt --check",
-    "verify": "bun run format:check && bun run lint && bun run check && bun run build"
+    "verify": "bun run format:check && bun run lint && bun run check && bun run i18n:check && bun run build",
+    "sync": "bun ./vite/compile-i18n.ts && svelte-kit sync",
+    "i18n:check": "inlang check --project ./project.inlang"
   },
   "imports": {
     "#lib": "./src/lib",
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#i18n": "./.generated/i18n/messages.js",
+    "#i18n/server": "./.generated/i18n/server.js",
+    "#i18n/runtime": "./.generated/i18n/runtime.js"
   },
   "engines": {
     "bun": ">=1.4"
@@ -27,6 +32,8 @@
   "devDependencies": {
     "@eslint/js": "10.0.1",
     "@fontsource-variable/inter-tight": "5.3.1",
+    "@inlang/cli": "3.6.0",
+    "@inlang/paraglide-js": "3.2.1",
     "@sveltejs/adapter-static": "4.0.1",
     "@sveltejs/kit": "3.4.1",
     "@sveltejs/vite-plugin-svelte": "7.3.2",

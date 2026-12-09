@@ -1,4 +1,12 @@
 <script lang="ts">
+import {
+  baseLocale,
+  deLocalizeHref,
+  getLocale,
+  locales,
+  localizeHref,
+  m,
+} from "#lib/i18n/index.ts";
 import { page } from "$app/state";
 
 import { jsonLdTag } from "./jsonld.ts";
@@ -7,7 +15,7 @@ import type { Seo } from "./types.ts";
 
 let {
   title,
-  description = site.description,
+  description = m.seo__site_description(),
   image = site.image,
   noindex = false,
   canonical,
@@ -21,6 +29,23 @@ const abs = (path?: string) =>
   path && (path.startsWith("http") ? path : site.origin + path);
 const img = $derived(abs(image));
 const ld = $derived([jsonLd ?? []].flat());
+
+// This page in every language, for search engines (hreflang) and og:locale.
+const ogLocale: Record<string, string> = {
+  en: "en_US",
+  de: "de_DE",
+  fr: "fr_FR",
+  es: "es_ES",
+  ja: "ja_JP",
+  zh: "zh_CN",
+};
+const path = $derived(deLocalizeHref(page.url.pathname));
+const alternates = $derived(
+  locales.map((l) => ({
+    locale: l,
+    href: site.origin + localizeHref(path, { locale: l }),
+  })),
+);
 </script>
 
 <svelte:head>
@@ -34,7 +59,15 @@ const ld = $derived([jsonLd ?? []].flat());
   <link rel="canonical" href={url} />
 
   <meta property="og:site_name" content={site.name} />
-  <meta property="og:locale" content={site.locale} />
+  <meta property="og:locale" content={ogLocale[getLocale()] ?? site.locale} />
+  {#each alternates as a (a.locale)}
+    <link rel="alternate" hreflang={a.locale} href={a.href} />
+  {/each}
+  <link
+    rel="alternate"
+    hreflang="x-default"
+    href={site.origin + localizeHref(path, { locale: baseLocale })}
+  />
   <meta property="og:type" content={type} />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />

@@ -2,3 +2,5 @@
 build
 bun.lock
 mise.lock
+.generated
+project.inlang

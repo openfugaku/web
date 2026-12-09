@@ -1,6 +1,8 @@
 <script lang="ts">
 import Check from "@lucide/svelte/icons/check";
 
+import { formatCalendarDate, getLocale, m } from "#lib/i18n/index.ts";
+
 import { type Stage, stageProgress, stages, updated } from "./progress.ts";
 
 /**
@@ -11,18 +13,9 @@ import { type Stage, stageProgress, stages, updated } from "./progress.ts";
  */
 const nowIndex = stages.findIndex((s) => s.state === "now");
 const now: Stage | undefined = stages[nowIndex];
-const doneCount = now?.milestones?.filter((m) => m.done).length ?? 0;
+const doneCount = now?.milestones?.filter((ms) => ms.done).length ?? 0;
 const pad = (n: number) => String(n).padStart(2, "0");
-const updatedText = new Date(`${updated}T00:00:00Z`).toLocaleDateString(
-  "en-GB",
-  { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
-);
-
-const statusText = {
-  done: "Done",
-  next: "Next",
-  later: "Later",
-} as const;
+const updatedText = formatCalendarDate(updated, getLocale());
 </script>
 
 <section aria-labelledby="progress" class="border-t-4 border-ink pt-6 lg:pt-8">
@@ -33,21 +26,25 @@ const statusText = {
       id="progress"
       class="text-[clamp(1.75rem,5vw,3rem)] leading-none font-extrabold tracking-[-0.03em]"
     >
-      How far along we are
+      {m.progress__title()}
     </h2>
     <p class="text-sm text-mute sm:text-right">
       {#if now}
         <span class="block font-bold text-ink">
-          Stage {nowIndex + 1} of {stages.length}
+          {m.progress__stage_of({
+            current: nowIndex + 1,
+            total: stages.length,
+          })}
         </span>
       {/if}
-      Updated
-      <time datetime={updated}>{updatedText}</time>
+      <time datetime={updated}>
+        {m.progress__updated({ date: updatedText })}
+      </time>
     </p>
   </div>
 
   <ol class="grid gap-8 lg:grid-cols-5 lg:gap-5">
-    {#each stages as stage, i (stage.name)}
+    {#each stages as stage, i (stage.id)}
       {@const pct = stageProgress(stage)}
       <li class="relative pl-7 lg:pt-9 lg:pl-0">
         <!-- The track: vertical on phones, horizontal from lg. -->
@@ -79,7 +76,7 @@ const statusText = {
               <span
                 class="absolute bottom-full left-1/2 mb-2 hidden -translate-x-1/2 text-xs font-bold tracking-[0.12em] whitespace-nowrap text-red uppercase lg:block"
               >
-                We are here
+                {m.progress__here()}
               </span>
             </span>
           {/if}
@@ -100,7 +97,7 @@ const statusText = {
               stage.state === "later" && "text-mute",
             ]}
           >
-            {stage.name}
+            {stage.name()}
           </h3>
         </div>
         <p
@@ -114,10 +111,12 @@ const statusText = {
               strokeWidth={3}
               aria-hidden="true"
             />{/if}
-          {stage.state === "now" ? `${pct}% done` : statusText[stage.state]}
+          {stage.state === "now"
+            ? m.progress__percent_done({ percent: pct })
+            : m.progress__status({ state: stage.state })}
         </p>
         <p class="mt-2 text-[0.9375rem] leading-[1.45] text-mute">
-          {stage.text}
+          {stage.text()}
         </p>
       </li>
     {/each}
@@ -129,43 +128,48 @@ const statusText = {
     >
       <div>
         <h3 class="text-3xl font-extrabold tracking-[-0.03em] lg:text-4xl">
-          {now.name}
+          {now.name()}
         </h3>
         <!-- One block per milestone: the meter is the milestone list at a glance. -->
         <div class="mt-5 flex gap-1.5" aria-hidden="true">
-          {#each now.milestones as m (m.text)}
+          {#each now.milestones as ms (ms.id)}
             <span
               class={[
                 "h-4 flex-1",
-                m.done ? "bg-red" : "border-2 border-paper/30",
+                ms.done ? "bg-red" : "border-2 border-paper/30",
               ]}
             ></span>
           {/each}
         </div>
         <p class="mt-3 text-paper/75">
-          {doneCount} of {now.milestones.length} milestones done.
+          {m.progress__milestones_done({
+            done: doneCount,
+            total: now.milestones.length,
+          })}
         </p>
       </div>
       <ul class="self-end border-t border-paper/25">
-        {#each now.milestones as m (m.text)}
+        {#each now.milestones as ms (ms.id)}
           <li
             class="flex items-start gap-3 border-b border-paper/25 py-3 leading-[1.4]"
           >
             <span
               class={[
                 "mt-[0.1em] flex size-5 shrink-0 items-center justify-center border-2",
-                m.done ? "border-paper bg-paper text-ink" : "border-paper/40",
+                ms.done ? "border-paper bg-paper text-ink" : "border-paper/40",
               ]}
             >
-              {#if m.done}<Check
+              {#if ms.done}<Check
                   size="0.85rem"
                   strokeWidth={3.5}
                   aria-hidden="true"
                 />{/if}
             </span>
-            <span class={m.done ? "text-paper" : "text-paper/60"}>
-              <span class="sr-only">{m.done ? "Done:" : "Open:"}</span>
-              {m.text}
+            <span class={ms.done ? "text-paper" : "text-paper/60"}>
+              <span class="sr-only">
+                {m.progress__sr_milestone({ done: ms.done ? "yes" : "no" })}
+              </span>
+              {ms.text()}
             </span>
           </li>
         {/each}

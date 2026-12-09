@@ -6,8 +6,7 @@ const origin = (host?: string) =>
 
 export const site = {
   name: "OpenFugaku",
-  description:
-    "Open research, mods and firmware for X-series cameras. The firmware runs from the SD card, on top of the camera's own. Independent project, not affiliated with any camera manufacturer.",
+  // The default description is the `seo__site_description` message (it follows the language).
   locale: "en_US",
   themeColor: "#d40f14",
   /** Absolute or root-relative path of the default social image (1200x630), e.g. "/og.png". Optional. */
