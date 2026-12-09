@@ -43,7 +43,9 @@ jobs:
       - run: bun run check
       - run: bun run build
         env:
-          BASE_PATH: ${{ steps.pages.outputs.base_path }}
+          # repo variable (Settings → Variables → Actions): the path the site is served under, "/web"
+          # on openfugaku.github.io/web/; set it empty once a custom domain serves the site at /
+          BASE_PATH: ${{ vars.BASE_PATH }}
           # repo variable (Settings → Variables → Actions), bare host e.g. openfugaku.org; falls back to the Pages host
           VITE_BASE_HOST: ${{ vars.VITE_BASE_HOST || steps.pages.outputs.host }}
 

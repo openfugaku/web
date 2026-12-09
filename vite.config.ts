@@ -4,14 +4,12 @@ import { sveltekit } from "@sveltejs/kit/vite";
 import tailwindcss from "@tailwindcss/vite";
 import { defineConfig } from "vite";
 
+import { basePath as base } from "./vite/base-path.ts";
 import {
   paraglideBuildOptions,
   paraglideCompileBeforeServe,
   paraglideOptions,
 } from "./vite/paraglide.ts";
-
-// GitHub Pages project sites live under /<repo>; CI passes BASE_PATH (unset locally).
-const base = (process.env.BASE_PATH ?? "") as "" | `/${string}`;
 
 export default defineConfig(({ command }) => {
   const paraglide =

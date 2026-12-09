@@ -6,9 +6,8 @@ import { compile } from "@inlang/paraglide-js";
 import type { Plugin } from "vite";
 
 import settings from "../project.inlang/settings.json" with { type: "json" };
+import { basePath as base } from "./base-path.ts";
 
-// GitHub Pages project sites live under /<repo>; CI passes BASE_PATH (unset locally).
-const base = process.env.BASE_PATH ?? "";
 const origin = ":protocol://:domain(.*)::port?";
 
 /**
