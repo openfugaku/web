@@ -8,9 +8,10 @@ import { formatCalendarDate, getLocale, m } from "#lib/i18n/index.ts";
 import { config } from "../../config.ts";
 
 /**
- * The camera page's sidebar: pick a build, download it, or put it on the SD card from the
- * browser through the File System Access API (pick the card's folder, check it is a camera
- * card, write). MOCK: the downloads do not exist yet and writing is disabled.
+ * The camera page's sidebar: pick a build, then put it on the SD card from the browser (the
+ * default tab) or download the .zip (the other tab). The card goes through the File System
+ * Access API: pick the card's folder, check it is a camera card, write. MOCK: the downloads
+ * do not exist yet and writing is disabled.
  */
 let {
   model,
@@ -37,7 +38,30 @@ type Card = { name: string; hasDcim: boolean; hasOurs: boolean };
 let supported = $state<boolean>();
 onMount(() => {
   supported = typeof window.showDirectoryPicker === "function";
+  // Without folder access the .zip is the only way, so open on it.
+  if (!supported) method = "zip";
 });
+
+const methods = ["sd", "zip"] as const;
+let method = $state<(typeof methods)[number]>("sd");
+
+// Tabs pattern: arrow keys, Home and End move between the two and focus the new tab.
+function onTabKey(e: KeyboardEvent) {
+  const next =
+    e.key === "ArrowRight" || e.key === "ArrowLeft"
+      ? method === "sd"
+        ? "zip"
+        : "sd"
+      : e.key === "Home"
+        ? "sd"
+        : e.key === "End"
+          ? "zip"
+          : undefined;
+  if (!next) return;
+  e.preventDefault();
+  method = next;
+  document.getElementById(`tab-${next}`)?.focus();
+}
 
 let card = $state<Card>();
 let problem = $state<string>();
@@ -115,14 +139,55 @@ const outline =
       </p>
     </div>
 
-    <section class="border-t-2 border-ink p-5" aria-labelledby="sd-title">
-      <h3 id="sd-title" class="font-extrabold">{m.panel__sd_title()}</h3>
+    <!-- Two ways to install: the SD card from here (first, the default) or the .zip by hand. -->
+    <div
+      role="tablist"
+      aria-label={m.panel__method()}
+      class="grid grid-cols-2 border-t-2 border-ink"
+    >
+      {#each methods as id, i (id)}
+        <button
+          type="button"
+          role="tab"
+          id="tab-{id}"
+          aria-controls="method-{id}"
+          aria-selected={method === id}
+          tabindex={method === id ? 0 : -1}
+          class={[
+            "min-h-12 cursor-pointer border-b-2 px-3 text-sm font-bold transition-colors duration-150",
+            i === 0 && "border-r-2 border-r-ink",
+            method === id
+              ? "border-b-transparent bg-paper text-ink shadow-[inset_0_4px_0_var(--color-red)]"
+              : "border-b-ink bg-ink/5 text-mute hover:text-ink",
+          ]}
+          onclick={() => (method = id)}
+          onkeydown={onTabKey}
+        >
+          {id === "sd" ? m.panel__tab_sd() : m.panel__tab_zip()}
+        </button>
+      {/each}
+    </div>
+
+    <div
+      role="tabpanel"
+      id="method-sd"
+      aria-labelledby="tab-sd"
+      hidden={method !== "sd"}
+      class="p-5"
+    >
       {#if supported === false}
-        <p class="mt-2 text-sm leading-normal text-mute">
+        <p class="text-sm leading-normal text-mute">
           {m.panel__sd_unsupported()}
         </p>
+        <button
+          type="button"
+          class={[outline, "mt-3"]}
+          onclick={() => (method = "zip")}
+        >
+          {m.panel__use_zip()}
+        </button>
       {:else}
-        <ol class="mt-4 flex flex-col gap-5">
+        <ol class="flex flex-col gap-5">
           <li class="flex gap-3">
             <span class={num}>1</span>
             <div class="min-w-0 flex-1">
@@ -174,21 +239,21 @@ const outline =
           </li>
         </ol>
       {/if}
-    </section>
+    </div>
 
-    <!-- The alternative: unpack the archive onto the card by hand. -->
-    <section class="border-t border-ink/15 p-5" aria-labelledby="zip-title">
-      <h3 id="zip-title" class="text-sm font-extrabold">
-        {m.panel__zip_title()}
-      </h3>
-      <p class="mt-1 text-sm leading-normal text-mute">
-        {m.panel__zip_text()}
-      </p>
+    <div
+      role="tabpanel"
+      id="method-zip"
+      aria-labelledby="tab-zip"
+      hidden={method !== "zip"}
+      class="p-5"
+    >
+      <p class="text-sm leading-normal">{m.panel__zip_text()}</p>
       <p class="mt-1 text-xs break-all text-mute tabular-nums">
         {m.panel__zip_file({ file: file ?? "", size: build.sizeKb })}
       </p>
-      <a href={downloadUrl} class={[outline, "mt-3"]}>{m.panel__download()}</a>
-    </section>
+      <a href={downloadUrl} class={[solid, "mt-3"]}>{m.panel__download()}</a>
+    </div>
 
     <p
       class="border-t border-ink/15 px-5 py-3 text-xs leading-normal text-mute"
