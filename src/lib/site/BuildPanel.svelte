@@ -6,6 +6,7 @@ import { archiveName, type Release } from "#lib/data/releases.data.ts";
 import { formatCalendarDate, getLocale, m } from "#lib/i18n/index.ts";
 
 import { config } from "../../config.ts";
+import ExternalLink from "./ExternalLink.svelte";
 
 /**
  * The camera page's sidebar: pick a build, then put it on the SD card from the browser (the
@@ -252,7 +253,13 @@ const outline =
       <p class="mt-1 text-xs break-all text-mute tabular-nums">
         {m.panel__zip_file({ file: file ?? "", size: build.sizeKb })}
       </p>
-      <a href={downloadUrl} class={[solid, "mt-3"]}>{m.panel__download()}</a>
+      <ExternalLink
+        href={downloadUrl ?? ""}
+        class={["group", solid, "mt-3"]}
+        arrowClass="group-hover:text-on-red"
+      >
+        {m.panel__download()}
+      </ExternalLink>
     </div>
 
     <p

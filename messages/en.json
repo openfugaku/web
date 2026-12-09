@@ -3,6 +3,7 @@
   "layout__wip": "Work in progress",
   "layout__footer": "Independent project, not affiliated with any camera manufacturer.",
   "layout__language": "Language",
+  "layout__new_tab": "(opens in a new tab)",
   "theme__label": "Theme",
   "theme__system": "Match system",
   "theme__light": "Light",

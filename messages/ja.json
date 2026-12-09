@@ -3,6 +3,7 @@
   "layout__wip": "開発中",
   "layout__footer": "独立したプロジェクトです。カメラメーカーとは一切関係ありません。",
   "layout__language": "言語",
+  "layout__new_tab": "(新しいタブで開きます)",
   "theme__label": "テーマ",
   "theme__system": "システムに合わせる",
   "theme__light": "ライト",

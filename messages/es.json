@@ -3,6 +3,7 @@
   "layout__wip": "En desarrollo",
   "layout__footer": "Proyecto independiente, sin relación con ningún fabricante de cámaras.",
   "layout__language": "Idioma",
+  "layout__new_tab": "(se abre en una pestaña nueva)",
   "theme__label": "Tema",
   "theme__system": "Como el sistema",
   "theme__light": "Claro",

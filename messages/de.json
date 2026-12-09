@@ -3,6 +3,7 @@
   "layout__wip": "In Arbeit",
   "layout__footer": "Unabhängiges Projekt, nicht verbunden mit einem Kamerahersteller.",
   "layout__language": "Sprache",
+  "layout__new_tab": "(öffnet in einem neuen Tab)",
   "theme__label": "Farbschema",
   "theme__system": "Wie das System",
   "theme__light": "Hell",
