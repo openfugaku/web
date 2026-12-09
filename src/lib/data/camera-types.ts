@@ -5,6 +5,7 @@
  */
 export type GenerationId = "xp5" | "xp4" | "xpp" | "exr2";
 
+/** A processor generation; its id is the firmware repo's platform name. */
 export type Generation = { id: GenerationId; name: string };
 
 /**

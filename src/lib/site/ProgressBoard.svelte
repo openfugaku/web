@@ -124,7 +124,7 @@ const updatedText = formatCalendarDate(updated, getLocale());
 
   {#if now?.milestones}
     <div
-      class="mt-10 grid gap-6 bg-ink p-6 text-paper sm:p-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10"
+      class="slab mt-10 grid gap-6 p-6 sm:p-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10"
     >
       <div>
         <h3 class="text-3xl font-extrabold tracking-[-0.03em] lg:text-4xl">

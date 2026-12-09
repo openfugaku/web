@@ -97,13 +97,13 @@ const label = "text-xs font-bold tracking-[0.08em] text-mute uppercase";
 const num =
   "flex size-6 shrink-0 items-center justify-center bg-ink text-xs font-bold text-paper tabular-nums";
 const solid =
-  "inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-ink px-4 font-bold text-paper transition-colors duration-150 hover:bg-red disabled:cursor-not-allowed disabled:bg-ink/25";
+  "inline-flex min-h-11 w-full cursor-pointer items-center justify-center bg-ink px-4 font-bold text-paper transition-colors duration-150 hover:bg-red hover:text-on-red disabled:cursor-not-allowed disabled:bg-ink/25";
 const outline =
   "inline-flex min-h-11 w-full cursor-pointer items-center justify-center border-2 border-ink px-4 font-bold transition-colors duration-150 hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:border-ink/25 disabled:text-ink/40 disabled:hover:bg-transparent";
 </script>
 
 <div class="border-2 border-ink">
-  <h2 class="bg-ink px-5 py-3 text-lg leading-tight font-extrabold text-paper">
+  <h2 class="slab px-5 py-3 text-lg leading-tight font-extrabold">
     {m.panel__title({ model })}
   </h2>
 

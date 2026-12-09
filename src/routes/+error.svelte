@@ -77,7 +77,7 @@ const ways = [
     {#if notFound && guess}
       <a
         href={href("/body/[platform]/[model]", bodyParams(guess))}
-        class="group mt-6 flex min-h-11 items-center justify-between gap-4 bg-red px-5 py-3 font-bold text-paper transition-colors duration-150 hover:bg-ink"
+        class="group mt-6 flex min-h-11 items-center justify-between gap-4 bg-red px-5 py-3 font-bold text-on-red transition-colors duration-150 hover:bg-ink hover:text-paper"
       >
         {m.error__guess({ model: guess.model })}
         <ArrowRight

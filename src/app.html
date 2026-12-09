@@ -3,11 +3,25 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="color-scheme" content="light" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Theme before first paint (no flash). Same key and rules as src/lib/theme.
+      (function () {
+        try {
+          var mode = localStorage.getItem("openfugaku/theme");
+          var dark =
+            mode === "dark" ||
+            (mode !== "light" &&
+              matchMedia("(prefers-color-scheme: dark)").matches);
+          document.documentElement.classList.toggle("dark", dark);
+          document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        } catch (_) {}
+      })();
+    </script>
     %sveltekit.head%
   </head>
   <body
-    class="bg-paper text-ink antialiased caret-red selection:bg-red selection:text-paper [scrollbar-color:var(--color-ink)_var(--color-field)] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-red"
+    class="bg-paper text-ink antialiased caret-red selection:bg-red selection:text-on-red [scrollbar-color:var(--color-ink)_var(--color-field)] [&_:focus-visible]:outline-3 [&_:focus-visible]:outline-offset-3 [&_:focus-visible]:outline-red"
     data-sveltekit-preload-data="hover"
   >
     <div style="display: contents">%sveltekit.body%</div>

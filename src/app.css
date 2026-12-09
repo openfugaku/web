@@ -2,6 +2,10 @@
 
 @import "@fontsource-variable/inter-tight/wght.css";
 
+/* `dark:` follows the `.dark` class on <html>, which app.html sets before paint and
+   src/lib/theme keeps in step with the reader's choice (system by default). */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Swiss red field: white, black, one red. Red marks a signal (hover, outbound, focus), never a surface. */
 @theme {
   --color-paper: #ffffff;
@@ -9,6 +13,31 @@
   --color-mute: #555555;
   --color-field: #f3f3f3;
   --color-red: #d40f14;
+  /* Text on red stays white in both themes. */
+  --color-on-red: #ffffff;
   --font-sans:
     "Inter Tight Variable", "Inter Tight", Helvetica, Arial, sans-serif;
+}
+
+/* Dark: paper and ink swap; red is lifted so small red text keeps its contrast on black. */
+@layer base {
+  .dark {
+    --color-paper: #0c0c0c;
+    --color-ink: #ececec;
+    --color-mute: #a0a0a0;
+    --color-field: #1a1a1a;
+    --color-red: #f0353a;
+  }
+}
+
+/* A black panel (bg-ink, text-paper inside). In dark mode it stays a raised dark panel
+   instead of inverting to a white block: its own ink and paper are re-set for its content. */
+@utility slab {
+  background-color: var(--color-ink);
+  color: var(--color-paper);
+  &:where(.dark *) {
+    --color-ink: #1c1c1c;
+    --color-paper: #ececec;
+    --color-mute: #a8a8a8;
+  }
 }

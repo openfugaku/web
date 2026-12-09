@@ -10,12 +10,16 @@ import ExternalLink from "#lib/site/ExternalLink.svelte";
 import LocaleMenu from "#lib/site/LocaleMenu.svelte";
 import { sections } from "#lib/site/nav.ts";
 import SiteNav from "#lib/site/SiteNav.svelte";
+import ThemeMenu from "#lib/site/ThemeMenu.svelte";
 import WipBadge from "#lib/site/WipBadge.svelte";
+import { watchTheme } from "#lib/theme/index.svelte.ts";
 import { page } from "$app/state";
 
 import { config } from "../config.ts";
 
 let { children } = $props();
+
+watchTheme();
 
 // Leaving the site: lighter grey with the brand logo, plus ExternalLink's red arrow.
 const outLink =
@@ -38,7 +42,6 @@ const shell = "mx-auto w-full max-w-[100rem] px-5 sm:px-10 lg:px-14";
 
 {#snippet outbound(cls: string)}
   <ul class={["flex gap-3 sm:gap-4", cls]}>
-    <li><LocaleMenu /></li>
     {#if config.discordUrl}
       <li>
         <ExternalLink class={outLink} href={config.discordUrl}>
@@ -82,8 +85,9 @@ const shell = "mx-auto w-full max-w-[100rem] px-5 sm:px-10 lg:px-14";
         {@render outbound("ml-auto hidden shrink-0 lg:flex")}
       </div>
 
-      <!-- The site's pages, directly above the rule. Below lg the outbound links share this row
-           (logos only on phones); wrap-reverse keeps the pages on the bottom row if they don't fit. -->
+      <!-- The site's pages, directly above the rule, with theme and language on the right. Below lg
+           the outbound links join them (logos only on phones); wrap-reverse keeps the pages on the
+           bottom row if they don't fit. -->
       <nav
         class="mt-1 flex flex-wrap-reverse items-center gap-x-3 sm:gap-x-5 border-b-8 border-ink pb-1 text-[0.9375rem] lg:mt-2 lg:border-b-10 lg:pb-1.5"
         aria-label={m.nav__label()}
@@ -91,7 +95,13 @@ const shell = "mx-auto w-full max-w-[100rem] px-5 sm:px-10 lg:px-14";
         {#if sections.length > 0}
           <SiteNav items={sections} />
         {/if}
-        {@render outbound("ml-auto lg:hidden")}
+        <div class="ml-auto flex gap-3 sm:gap-4">
+          <ul class="flex gap-3 sm:gap-4">
+            <li><ThemeMenu /></li>
+            <li><LocaleMenu /></li>
+          </ul>
+          {@render outbound("lg:hidden")}
+        </div>
       </nav>
     </header>
   </div>

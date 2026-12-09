@@ -24,7 +24,7 @@ const cta =
   <EmulatorSlot class="lg:col-span-8" />
 
   <section
-    class="flex flex-col gap-3.5 bg-ink p-5 text-paper sm:gap-5 sm:p-7 lg:col-span-4 lg:justify-between lg:gap-4 lg:px-7 lg:py-6"
+    class="slab flex flex-col gap-3.5 p-5 sm:gap-5 sm:p-7 lg:col-span-4 lg:justify-between lg:gap-4 lg:px-7 lg:py-6"
     aria-labelledby="intro"
   >
     <div class="flex flex-col gap-2.5">

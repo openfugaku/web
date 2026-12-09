@@ -16,9 +16,8 @@ const id = $derived(bodyId(camera.model));
 const builds = $derived(releasesFor(id));
 
 const facts = $derived([
-  { term: m.body__processor(), value: generationName(camera.generation) },
-  { term: m.body__platform(), value: camera.generation },
-  { term: m.body__body(), value: id },
+  { term: m.body__platform(), value: generationName(camera.generation) },
+  { term: m.body__body(), value: camera.model },
   {
     term: m.body__firmware(),
     value: "firmware" in camera ? camera.firmware : m.body__firmware_none(),
@@ -65,13 +64,13 @@ const h2 =
       <CameraShape model={camera.model} class="w-full max-w-sm text-ink" />
     </div>
 
-    <dl
-      class="grid grid-cols-2 gap-px border border-ink/15 bg-ink/15 lg:grid-cols-4"
-    >
+    <dl class="grid gap-px border border-ink/15 bg-ink/15 sm:grid-cols-3">
       {#each facts as fact (fact.term)}
         <div class="bg-paper p-4 lg:p-5">
           <dt class={label}>{fact.term}</dt>
-          <dd class="mt-1.5 text-lg font-bold tabular-nums">{fact.value}</dd>
+          <dd class="mt-1.5 text-lg leading-tight font-bold tabular-nums">
+            {fact.value}
+          </dd>
         </div>
       {/each}
     </dl>
