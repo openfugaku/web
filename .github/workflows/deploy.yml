@@ -48,6 +48,8 @@ jobs:
           BASE_PATH: ${{ vars.BASE_PATH }}
           # repo variable (Settings → Variables → Actions), bare host e.g. openfugaku.org; falls back to the Pages host
           VITE_BASE_HOST: ${{ vars.VITE_BASE_HOST || steps.pages.outputs.host }}
+          # repo variable: Discord invite link, read at build time (src/env.ts); unset hides the link
+          DISCORD_URL: ${{ vars.DISCORD_URL }}
 
       - if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
