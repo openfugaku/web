@@ -15,7 +15,7 @@ let {
   jsonLd,
 }: Seo = $props();
 
-const fullTitle = $derived(title ? `${title} · ${site.name}` : site.name);
+const fullTitle = $derived(title ? `${title} – ${site.name}` : site.name);
 const url = $derived(canonical ?? site.origin + page.url.pathname);
 const abs = (path?: string) =>
   path && (path.startsWith("http") ? path : site.origin + path);

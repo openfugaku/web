@@ -1,6 +1,6 @@
 /** Per-page SEO. Everything is optional; omitted fields fall back to `site`. */
 export interface Seo {
-  /** Page title; rendered as "<title> · <site name>". Omit on the home page. */
+  /** Page title; rendered as "<title> – <site name>". Omit on the home page. */
   title?: string;
   description?: string;
   /** Social image, absolute or root-relative. */

@@ -1,24 +1,28 @@
 @import "tailwindcss";
 
-/* Woodblock-print palette: night indigo, washi paper, sumi ink, vermilion. */
-@theme {
-  --color-night: #0b1424;
-  --color-indigo-deep: #14233a;
-  --color-indigo-mid: #2a4468;
-  --color-indigo-haze: #4d6a91;
-  --color-paper: #ece2cb;
-  --color-paper-dim: #c9bfa8;
-  --color-ink: #1a1f2b;
-  --color-vermilion: #c9442b;
-  --font-serif:
-    "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia,
-    serif;
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
-}
+@import "@fontsource-variable/inter-tight/wght.css";
 
-html {
-  color-scheme: dark;
-  background: var(--color-night);
-  color: var(--color-paper);
-  font-family: var(--font-serif);
+/* Swiss red field: white, black, one red. Red marks a signal (hover, outbound, focus), never a surface. */
+@theme {
+  --color-paper: #ffffff;
+  --color-ink: #111111;
+  --color-mute: #555555;
+  --color-field: #f3f3f3;
+  --color-red: #d40f14;
+  --font-sans:
+    "Inter Tight Variable", "Inter Tight", Helvetica, Arial, sans-serif;
+
+  /* The "work in progress" outline grows and fades. */
+  --animate-wip-pulse: wip-pulse 2.6s ease-out infinite;
+  @keyframes wip-pulse {
+    0% {
+      inset: 0;
+      opacity: 0.6;
+    }
+    70%,
+    100% {
+      inset: -7px;
+      opacity: 0;
+    }
+  }
 }

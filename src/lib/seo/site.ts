@@ -6,9 +6,10 @@ const origin = (host?: string) =>
 
 export const site = {
   name: "OpenFugaku",
-  description: "OpenFugaku",
+  description:
+    "Open research, mods and firmware for X-series cameras. The firmware runs from the SD card, on top of the camera's own. Independent project, not affiliated with any camera manufacturer.",
   locale: "en_US",
-  themeColor: "#0b1424",
+  themeColor: "#d40f14",
   /** Absolute or root-relative path of the default social image (1200x630), e.g. "/og.png". Optional. */
   image: undefined as string | undefined,
   /** Twitter/X handle, e.g. "@openfugaku". Optional. */

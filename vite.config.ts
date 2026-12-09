@@ -18,4 +18,6 @@ export default defineConfig({
     }),
     tailwindcss(),
   ],
+  // Lucide ships Svelte sources with HTML comments; Bun's runtime can't load them as external SSR modules.
+  ssr: { noExternal: ["@lucide/svelte"] },
 });
