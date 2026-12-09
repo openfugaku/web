@@ -1,7 +1,7 @@
 <script lang="ts">
 import { bodyParams } from "#lib/data/bodies.ts";
 import type { GenerationId } from "#lib/data/camera-types.ts";
-import { cameras, generations, steps } from "#lib/data/cameras.data.ts";
+import { cameras, generations } from "#lib/data/cameras.data.ts";
 import { href, m, navigate } from "#lib/i18n/index.ts";
 import CameraShape from "#lib/site/CameraShape.svelte";
 import PageIntro from "#lib/site/PageIntro.svelte";
@@ -46,45 +46,29 @@ const chip =
   })}
 </PageIntro>
 
-<div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-  <div
-    class="flex flex-wrap gap-2"
-    role="group"
-    aria-label={m.cameras__filter()}
+<div class="flex flex-wrap gap-2" role="group" aria-label={m.cameras__filter()}>
+  <button
+    type="button"
+    class={chip}
+    aria-pressed={!gen}
+    onclick={() => choose()}
   >
+    {m.cameras__all()}
+    <span class="font-medium tabular-nums opacity-60">{count()}</span>
+  </button>
+  {#each generations as g (g.id)}
+    <!-- The id lets /cameras#<gen> links (nav, shared) land on their filter. -->
     <button
+      id={g.id}
       type="button"
-      class={chip}
-      aria-pressed={!gen}
-      onclick={() => choose()}
+      class={[chip, "scroll-mt-6"]}
+      aria-pressed={gen === g.id}
+      onclick={() => choose(g.id)}
     >
-      {m.cameras__all()}
-      <span class="font-medium tabular-nums opacity-60">{count()}</span>
+      {g.name}
+      <span class="font-medium tabular-nums opacity-60">{count(g.id)}</span>
     </button>
-    {#each generations as g (g.id)}
-      <!-- The id lets /cameras#<gen> links (nav, shared) land on their filter. -->
-      <button
-        id={g.id}
-        type="button"
-        class={[chip, "scroll-mt-6"]}
-        aria-pressed={gen === g.id}
-        onclick={() => choose(g.id)}
-      >
-        {g.name}
-        <span class="font-medium tabular-nums opacity-60">{count(g.id)}</span>
-      </button>
-    {/each}
-  </div>
-
-  <!-- The key to the bars: one segment per step, in order. -->
-  <ol class="flex flex-wrap gap-x-4 gap-y-1 text-xs text-mute lg:justify-end">
-    {#each steps as step, i (step)}
-      <li class="flex items-baseline gap-1.5">
-        <span class="font-bold text-ink tabular-nums">{i + 1}</span>
-        {m.step__label({ step })}
-      </li>
-    {/each}
-  </ol>
+  {/each}
 </div>
 
 <p class="sr-only" aria-live="polite">
