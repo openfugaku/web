@@ -68,14 +68,14 @@ const shell = "mx-auto w-full max-w-[100rem] px-5 sm:px-10 lg:px-14";
   <div class={[shell, "shrink-0"]}>
     <header class="relative z-20 pt-4 sm:pt-6">
       <!-- Wordmark with the status raised beside it like a superscript; on wide screens the
-           outbound links sit in the top-right corner. The word is ~5.5x its font size wide, so
-           its size leaves room for the status. -->
+           outbound links sit in the top-right corner. The word is ~5.5x its font size wide; sized
+           to about 85% of the room so the status has space. -->
       <div class="flex items-start gap-2 sm:gap-3">
         <!-- The wordmark is red at rest. Hover: a thin ink stripe sweeps across diagonally, solid ink right behind it.
            The gradient is 3.2x the word's width; sliding it right to left plays both sweeps. It sits
            on an inline span because the block link's tight line-height would clip the descender. -->
         <a
-          class="group text-[min(calc((100vw-2.5rem-5.5rem)/5.5),7.25rem)] font-logo leading-[0.88] font-extrabold tracking-[-0.06em] sm:text-[min(calc((100vw-5rem-11rem)/5.5),7.25rem)] lg:text-[clamp(4.5rem,8vw,8rem)] lg:leading-[0.86]"
+          class="group text-[min(calc((100vw-2.5rem-5.5rem)/6.5),6rem)] font-logo leading-[0.88] font-extrabold tracking-[-0.06em] sm:text-[min(calc((100vw-5rem-11rem)/6.5),6rem)] lg:text-[clamp(3.75rem,6.5vw,4.25rem)] lg:leading-[0.86]"
           href={href("/")}
         >
           <span
