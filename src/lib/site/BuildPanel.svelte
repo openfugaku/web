@@ -103,7 +103,7 @@ const outline =
 </script>
 
 <div class="border-2 border-ink">
-  <h2 class="slab px-5 py-3 text-lg leading-tight font-extrabold">
+  <h2 class="slab px-5 py-3 text-lg leading-tight font-display font-heading">
     {m.panel__title({ model })}
   </h2>
 

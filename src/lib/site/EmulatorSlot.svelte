@@ -32,7 +32,7 @@ let { children, class: className }: { children?: Snippet; class?: ClassValue } =
       class="absolute inset-0 flex flex-col items-center justify-center gap-[0.4rem] overflow-hidden p-4 text-center lg:gap-2.5"
     >
       <span
-        class="text-[clamp(1.375rem,4.4vw,2.5rem)] leading-[1.05] font-extrabold tracking-[-0.03em] text-balance"
+        class="text-[clamp(1.375rem,4.4vw,2.5rem)] leading-[1.05] font-display font-heading tracking-head-md text-balance"
       >
         {m.emulator__title()}
       </span>

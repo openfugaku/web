@@ -26,7 +26,7 @@ const facts = $derived([
 
 const label = "text-xs font-bold tracking-[0.08em] text-mute uppercase";
 const h2 =
-  "text-3xl leading-none font-extrabold tracking-[-0.03em] lg:text-4xl";
+  "text-3xl leading-none font-display font-heading tracking-head-md lg:text-4xl";
 </script>
 
 <nav aria-label={m.body__breadcrumb()} class="pt-6 text-sm lg:pt-8">
@@ -57,7 +57,7 @@ const h2 =
       class="grid items-end gap-6 pt-6 pb-8 sm:grid-cols-[1fr_minmax(0,22rem)] lg:pt-8 lg:pb-10"
     >
       <h1
-        class="text-[clamp(3rem,11vw,8rem)] leading-[0.88] font-extrabold tracking-[-0.05em]"
+        class="text-[clamp(3rem,11vw,8rem)] leading-[0.88] font-display font-heading tracking-head-xl"
       >
         {camera.model}
       </h1>

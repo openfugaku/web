@@ -7,7 +7,7 @@ let { title, children }: { title: string; children?: Snippet } = $props();
 
 <div class="max-w-3xl pt-8 pb-10 lg:pt-12 lg:pb-14">
   <h1
-    class="text-[clamp(2.5rem,8vw,5.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em] text-balance"
+    class="text-[clamp(2.5rem,8vw,5.5rem)] leading-[0.92] font-display font-heading tracking-head-lg text-balance"
   >
     {title}
   </h1>

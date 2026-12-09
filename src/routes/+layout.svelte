@@ -11,8 +11,10 @@ import LocaleMenu from "#lib/site/LocaleMenu.svelte";
 import { sections } from "#lib/site/nav.ts";
 import SiteNav from "#lib/site/SiteNav.svelte";
 import ThemeMenu from "#lib/site/ThemeMenu.svelte";
+import TypeMenu from "#lib/site/TypeMenu.svelte";
 import WipBadge from "#lib/site/WipBadge.svelte";
 import { watchTheme } from "#lib/theme/index.svelte.ts";
+import { watchType } from "#lib/theme/type.svelte.ts";
 import { page } from "$app/state";
 
 import { config } from "../config.ts";
@@ -20,6 +22,7 @@ import { config } from "../config.ts";
 let { children } = $props();
 
 watchTheme();
+watchType();
 
 // Leaving the site: lighter grey with the brand logo, plus ExternalLink's red arrow.
 const outLink =
@@ -72,7 +75,7 @@ const shell = "mx-auto w-full max-w-[100rem] px-5 sm:px-10 lg:px-14";
            The gradient is 3.2x the word's width; sliding it right to left plays both sweeps. It sits
            on an inline span because the block link's tight line-height would clip the descender. -->
         <a
-          class="group text-[min(calc((100vw-2.5rem-5.5rem)/5.5),7.25rem)] leading-[0.88] font-extrabold tracking-[-0.06em] sm:text-[min(calc((100vw-5rem-11rem)/5.5),7.25rem)] lg:text-[clamp(4.5rem,8vw,8rem)] lg:leading-[0.86]"
+          class="group text-[min(calc((100vw-2.5rem-5.5rem)/5.5),7.25rem)] font-logo leading-[0.88] font-extrabold tracking-[-0.06em] sm:text-[min(calc((100vw-5rem-11rem)/5.5),7.25rem)] lg:text-[clamp(4.5rem,8vw,8rem)] lg:leading-[0.86]"
           href={href("/")}
         >
           <span
@@ -97,6 +100,7 @@ const shell = "mx-auto w-full max-w-[100rem] px-5 sm:px-10 lg:px-14";
         {/if}
         <div class="ml-auto flex gap-3 sm:gap-4">
           <ul class="flex gap-3 sm:gap-4">
+            <li><TypeMenu /></li>
             <li><ThemeMenu /></li>
             <li><LocaleMenu /></li>
           </ul>

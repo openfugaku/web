@@ -30,7 +30,7 @@ const cta =
     <div class="flex flex-col gap-2.5">
       <h1
         id="intro"
-        class="text-[1.375rem] leading-[1.1] font-extrabold tracking-[-0.025em] text-balance sm:text-[1.75rem] lg:text-[1.875rem] lg:leading-[1.05] lg:tracking-[-0.03em]"
+        class="text-[1.375rem] leading-[1.1] font-display font-heading tracking-head-sm text-balance sm:text-[1.75rem] lg:text-[1.875rem] lg:leading-[1.05] lg:tracking-head-md"
       >
         {m.home__title()}
       </h1>

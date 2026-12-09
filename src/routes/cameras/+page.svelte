@@ -112,7 +112,7 @@ const chip =
           class={["w-full", cam.reached > 1 ? "text-ink" : "text-ink/45"]}
         />
         <h2
-          class="mt-3 text-xl leading-none font-extrabold tracking-[-0.03em] lg:text-2xl"
+          class="mt-3 text-xl leading-none font-display font-heading tracking-head-md lg:text-2xl"
         >
           {cam.model}
         </h2>

@@ -15,6 +15,9 @@
               matchMedia("(prefers-color-scheme: dark)").matches);
           document.documentElement.classList.toggle("dark", dark);
           document.documentElement.style.colorScheme = dark ? "dark" : "light";
+          // TEMPORARY type preset (src/lib/theme/type.svelte.ts).
+          document.documentElement.dataset.type =
+            localStorage.getItem("openfugaku/type") || "swiss";
         } catch (_) {}
       })();
     </script>

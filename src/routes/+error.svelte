@@ -33,7 +33,7 @@ const ways = [
 >
   <!-- The status as type, its zeros drawn as a lens ring. -->
   <p
-    class="flex items-center text-[clamp(7rem,34vw,24rem)] lg:text-[min(21vw,22rem)] leading-[0.8] font-extrabold tracking-[-0.06em] text-red lg:col-span-7"
+    class="flex items-center text-[clamp(7rem,34vw,24rem)] lg:text-[min(21vw,22rem)] leading-[0.8] font-display font-heading tracking-head-2xl text-red lg:col-span-7"
     aria-hidden="true"
   >
     {#each digits as d, i (i)}
@@ -58,7 +58,7 @@ const ways = [
       {m.error__label({ status: page.status })}
     </p>
     <h1
-      class="mt-3 text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.92] font-extrabold tracking-[-0.04em]"
+      class="mt-3 text-[clamp(2.5rem,7vw,4.5rem)] leading-[0.92] font-display font-heading tracking-head-lg"
     >
       {m.error__title({ kind: notFound ? "not_found" : "other" })}
     </h1>
@@ -95,7 +95,7 @@ const ways = [
           <li>
             <a
               href={w.href}
-              class="group flex min-h-14 items-center justify-between border-b border-ink/15 text-xl font-extrabold tracking-[-0.02em] transition-colors duration-150 hover:text-red"
+              class="group flex min-h-14 items-center justify-between border-b border-ink/15 text-xl font-display font-heading tracking-head-sm transition-colors duration-150 hover:text-red"
             >
               {w.label()}
               <ArrowRight

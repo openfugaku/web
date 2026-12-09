@@ -15,8 +15,54 @@
   --color-red: #d40f14;
   /* Text on red stays white in both themes. */
   --color-on-red: #ffffff;
+  /* Type: body (sans), headings (display, heading weight, head-* tracking) and the wordmark
+     (logo, always the stylized face). The values here are the Swiss preset; the others below. */
   --font-sans:
     "Inter Tight Variable", "Inter Tight", Helvetica, Arial, sans-serif;
+  --font-display:
+    "Inter Tight Variable", "Inter Tight", Helvetica, Arial, sans-serif;
+  --font-logo:
+    "Inter Tight Variable", "Inter Tight", Helvetica, Arial, sans-serif;
+  --font-weight-heading: 800;
+  /* Heading tracking, scaled by --tracking-k (1 = the Swiss values, 0 = normal spacing). */
+  --tracking-head-2xl: calc(-0.06em * var(--tracking-k, 1));
+  --tracking-head-xl: calc(-0.05em * var(--tracking-k, 1));
+  --tracking-head-lg: calc(-0.04em * var(--tracking-k, 1));
+  --tracking-head-md: calc(-0.03em * var(--tracking-k, 1));
+  --tracking-head-sm: calc(-0.02em * var(--tracking-k, 1));
+}
+
+/* TEMPORARY type presets for comparing directions (picked in TypeMenu, set as data-type on
+   <html>). Everything but Swiss uses faces the system already has. */
+@layer base {
+  [data-type="neutral"] {
+    --font-sans:
+      system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-display: var(--font-sans);
+    --font-weight-heading: 700;
+    --tracking-k: 0;
+  }
+  [data-type="grotesk"] {
+    --font-sans: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    --font-display: var(--font-sans);
+    --font-weight-heading: 700;
+    --tracking-k: 0.4;
+  }
+  [data-type="editorial"] {
+    --font-sans:
+      system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-display: ui-serif, "New York", Georgia, "Times New Roman", serif;
+    --font-weight-heading: 600;
+    --tracking-k: 0.2;
+  }
+  [data-type="technical"] {
+    --font-sans:
+      system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", sans-serif;
+    --font-display:
+      ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --font-weight-heading: 600;
+    --tracking-k: 0;
+  }
 }
 
 /* Dark: paper and ink swap; red is lifted so small red text keeps its contrast on black. */

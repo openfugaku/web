@@ -24,7 +24,7 @@ const updatedText = formatCalendarDate(updated, getLocale());
   >
     <h2
       id="progress"
-      class="text-[clamp(1.75rem,5vw,3rem)] leading-none font-extrabold tracking-[-0.03em]"
+      class="text-[clamp(1.75rem,5vw,3rem)] leading-none font-display font-heading tracking-head-md"
     >
       {m.progress__title()}
     </h2>
@@ -93,7 +93,7 @@ const updatedText = formatCalendarDate(updated, getLocale());
           </span>
           <h3
             class={[
-              "text-xl font-extrabold tracking-[-0.02em] lg:text-2xl",
+              "text-xl font-display font-heading tracking-head-sm lg:text-2xl",
               stage.state === "later" && "text-mute",
             ]}
           >
@@ -127,7 +127,9 @@ const updatedText = formatCalendarDate(updated, getLocale());
       class="slab mt-10 grid gap-6 p-6 sm:p-8 lg:mt-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-10"
     >
       <div>
-        <h3 class="text-3xl font-extrabold tracking-[-0.03em] lg:text-4xl">
+        <h3
+          class="text-3xl font-display font-heading tracking-head-md lg:text-4xl"
+        >
           {now.name()}
         </h3>
         <!-- One block per milestone: the meter is the milestone list at a glance. -->

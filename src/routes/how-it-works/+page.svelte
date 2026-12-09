@@ -21,10 +21,12 @@ const notes = [
 <ol class="grid gap-px bg-ink lg:grid-cols-3">
   {#each steps as step, i (step.id)}
     <li class="bg-paper p-6 pt-5 lg:p-8 lg:pt-6">
-      <span class="text-5xl font-extrabold text-red tabular-nums lg:text-6xl">
+      <span
+        class="text-5xl font-display font-heading text-red tabular-nums lg:text-6xl"
+      >
         {i + 1}
       </span>
-      <h2 class="mt-4 text-2xl font-extrabold tracking-[-0.02em]">
+      <h2 class="mt-4 text-2xl font-display font-heading tracking-head-sm">
         {step.title()}
       </h2>
       <p class="mt-2 max-w-[45ch] leading-[1.5] text-mute">{step.text()}</p>
@@ -37,7 +39,9 @@ const notes = [
 >
   {#each notes as note (note.id)}
     <section>
-      <h2 class="text-xl font-extrabold tracking-[-0.02em]">{note.title()}</h2>
+      <h2 class="text-xl font-display font-heading tracking-head-sm">
+        {note.title()}
+      </h2>
       <p class="mt-2 max-w-[50ch] leading-[1.5] text-mute">{note.text()}</p>
     </section>
   {/each}
